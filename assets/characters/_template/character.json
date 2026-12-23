@@ -1,0 +1,66 @@
+{
+  "id": "sample-critter",
+  "name": "Sample Critter (Template)",
+  "description": "A minimal CC0 pixel-art template character demonstrating the CursorCritters configuration format.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "layout": {
+    "type": "grid",
+    "columns": 4,
+    "rows": 3
+  },
+  "defaultAnimation": "idle",
+  "license": "CC0-1.0",
+  "author": "CursorCritters",
+  "isTemplate": true,
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 0 },
+          { "col": 1, "row": 0 }
+        ]
+      }
+    },
+    "sleep": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 2, "row": 0 },
+          { "col": 3, "row": 0 }
+        ]
+      }
+    },
+    "walk": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "S": [
+          { "col": 0, "row": 1 },
+          { "col": 1, "row": 1 }
+        ],
+        "N": [
+          { "col": 2, "row": 1 },
+          { "col": 3, "row": 1 }
+        ],
+        "E": [
+          { "col": 0, "row": 2 },
+          { "col": 1, "row": 2 }
+        ],
+        "W": [
+          { "col": 2, "row": 2 },
+          { "col": 3, "row": 2 }
+        ]
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 3,
+    "defaultSpeed": 1.2,
+    "specialIdles": ["sleep"]
+  }
+}

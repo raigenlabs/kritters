@@ -1,0 +1,34 @@
+{
+  "name": "cursor-critters-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo for CursorCritters, a scalable animated pixel-art character library for React.",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter website dev",
+    "build": "pnpm --filter cursor-critters build && pnpm --filter @cursor-critters/character-validator build && pnpm --filter website build",
+    "test": "pnpm --filter cursor-critters test && pnpm --filter @cursor-critters/character-validator test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate:characters": "pnpm --filter @cursor-critters/character-validator start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.8",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "prettier": "^3.5.2",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.0.7"
+  }
+}

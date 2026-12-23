@@ -1,0 +1,32 @@
+import type { CharacterConfig } from "../engine/types";
+import { assertValidCharacterConfig } from "../engine/validation";
+import { sampleCritter } from "./sampleCritter";
+
+const registry = new Map<string, CharacterConfig>([[sampleCritter.id, sampleCritter]]);
+
+/**
+ * Registers a character configuration in the runtime registry.
+ */
+export function registerCharacter(character: CharacterConfig): void {
+  assertValidCharacterConfig(character);
+  registry.set(character.id, character);
+}
+
+/**
+ * Looks up a registered character by its kebab-case ID.
+ */
+export function getCharacterById(id: string): CharacterConfig | undefined {
+  return registry.get(id);
+}
+
+/**
+ * Returns all currently registered characters.
+ */
+export function listCharacters(): readonly CharacterConfig[] {
+  return Array.from(registry.values());
+}
+
+/**
+ * Read-only view of the built-in character registry.
+ */
+export const characterRegistry: ReadonlyMap<string, CharacterConfig> = registry;

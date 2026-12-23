@@ -1,0 +1,55 @@
+// React public API
+export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharacter";
+
+// Character registry & built-in sample template
+export { sampleCritter } from "./characters/sampleCritter";
+export {
+  characterRegistry,
+  getCharacterById,
+  listCharacters,
+  registerCharacter,
+} from "./characters/registry";
+
+// Engine & extensibility exports
+export { CursorCritterEngine, type EngineOptions } from "./engine/controller";
+export {
+  followBehavior,
+  getBehavior,
+  registerBehavior,
+  staticBehavior,
+  wanderBehavior,
+} from "./engine/behaviors";
+export { detectDirection, resolveDirectionKey } from "./engine/direction";
+export { extractFrameRect, resolveAnimationClip } from "./engine/frame-extractor";
+export { SpriteLoader, defaultSpriteLoader } from "./engine/sprite-loader";
+export {
+  assertValidCharacterConfig,
+  validateCharacterConfig,
+  type ValidationIssue,
+  type ValidationResult,
+} from "./engine/validation";
+export { clampToViewport } from "./engine/viewport";
+export {
+  ALL_DIRECTIONS,
+  type AnimationConfig,
+  type AnimationName,
+  type BehaviorContext,
+  type BehaviorName,
+  type BehaviorStepResult,
+  type BuiltinBehaviorName,
+  type CharacterConfig,
+  type CharacterSettings,
+  type CritterRuntimeState,
+  type Direction,
+  type DirectionalClip,
+  type FrameRef,
+  type GridFrameRef,
+  type IndexFrameRef,
+  type MovementBehavior,
+  type Point2D,
+  type RectFrameRef,
+  type SpriteRect,
+  type SpriteSheetLayout,
+  type StandardAnimationName,
+  type ViewportBounds,
+} from "./engine/types";
