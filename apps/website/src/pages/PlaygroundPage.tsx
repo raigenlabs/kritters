@@ -21,21 +21,20 @@ export function PlaygroundPage({
   const arenaRef = useRef<HTMLDivElement | null>(null);
 
   const [behavior, setBehavior] = useState<BuiltinBehaviorName>("follow");
-  const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 3);
-  const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1.5);
+  const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 2);
+  const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1.3);
   const [idleTimeout, setIdleTimeout] = useState<number>(3500);
   const [enabled, setEnabled] = useState<boolean>(true);
   const [clicks, setClicks] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
 
   const codeSnippet = useMemo(() => {
-    const varName = activeCharacter.id.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase());
-    return `import { CursorCharacter, ${varName} } from "cursor-critters";
+    return `import { CursorCharacter } from "cursor-critters";
 
 export function App() {
   return (
     <CursorCharacter
-      character={${varName}}
+      character="${activeCharacter.id}"
       behavior="${behavior}"
       speed={${speed}}
       scale={${scale}}
@@ -118,7 +117,7 @@ export function App() {
               type="range"
               min={1}
               max={6}
-              step={1}
+              step={0.5}
               value={scale}
               onChange={(e) => setScale(Number(e.target.value))}
             />

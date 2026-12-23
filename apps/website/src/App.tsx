@@ -6,7 +6,7 @@ import { PlaygroundPage } from "./pages/PlaygroundPage";
 
 export function App() {
   const [route, setRoute] = useState<PageRoute>("home");
-  const [selectedCharacterId, setSelectedCharacterId] = useState<string>("sample-critter");
+  const [selectedCharacterId, setSelectedCharacterId] = useState<string>("oneko");
 
   const handleSelectForPlayground = (characterId: string) => {
     setSelectedCharacterId(characterId);

@@ -19,9 +19,9 @@ export function GalleryPage({ onSelectForPlayground }: GalleryPageProps) {
       </p>
 
       <div className="notice-banner">
-        <strong>Template Asset Notice:</strong> Only the CC0 <code>sample-critter</code> template is
-        bundled in the initial foundation. Follow <code>docs/ADDING_CHARACTERS.md</code> to onboard
-        cats, ghosts, frogs, robots, and other sprite sheets.
+        <strong>Built-in & Custom Packs:</strong> <code>oneko</code> is bundled as the first
+        full character alongside the CC0 <code>sample-critter</code> template. Follow{" "}
+        <code>docs/ADDING_CHARACTERS.md</code> to add more sprite sheets.
       </div>
 
       <div className="gallery-grid">

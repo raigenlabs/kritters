@@ -1,8 +1,12 @@
 import type { CharacterConfig } from "../engine/types";
 import { assertValidCharacterConfig } from "../engine/validation";
+import { oneko } from "./oneko";
 import { sampleCritter } from "./sampleCritter";
 
-const registry = new Map<string, CharacterConfig>([[sampleCritter.id, sampleCritter]]);
+const registry = new Map<string, CharacterConfig>([
+  [oneko.id, oneko],
+  [sampleCritter.id, sampleCritter],
+]);
 
 /**
  * Registers a character configuration in the runtime registry.

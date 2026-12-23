@@ -9,9 +9,9 @@ You never need to edit `packages/react/src/engine/` to add an ordinary character
 ## Step-by-Step Workflow
 
 ### 1. Prepare the Sprite Sheet
-- Export a transparent PNG (`sprite.png`).
+- Export a transparent PNG (`sprite.png`) or GIF (`sprite.gif`).
 - Keep pixel art unblurred (no anti-aliasing).
-- Verify its license (`CC0-1.0`, `MIT`, or `CC-BY-4.0` with attribution).
+- Verify its license (`CC0-1.0`, `MIT`, `CC-BY-4.0` with attribution, or documented Public Domain provenance).
 
 ### 2. Inspect Dimensions & Frame Layout
 Determine:

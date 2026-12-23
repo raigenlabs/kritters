@@ -1,10 +1,11 @@
-import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties, type RefObject } from "react";
+import { getCharacterById } from "../characters/registry";
 import { CursorCritterEngine } from "../engine/controller";
 import type { BehaviorName, CharacterConfig, Point2D } from "../engine/types";
 
 export interface CursorCharacterProps {
-  /** Character configuration object to render and animate. */
-  readonly character: CharacterConfig;
+  /** Character configuration object or registered character ID (e.g. "oneko"). */
+  readonly character: CharacterConfig | string;
   /** Movement behavior mode (defaults to "follow"). */
   readonly behavior?: BehaviorName;
   /** Movement speed multiplier (defaults to character setting or 1). */
@@ -61,13 +62,24 @@ export function CursorCharacter({
   const onErrorRef = useRef(onError);
   onErrorRef.current = onError;
 
+  const resolvedCharacter = useMemo(
+    () => (typeof character === "string" ? getCharacterById(character) : character),
+    [character],
+  );
+
+  useEffect(() => {
+    if (!resolvedCharacter && typeof character === "string") {
+      onErrorRef.current?.(new Error(`Unknown CursorCritters character ID: "${character}".`));
+    }
+  }, [character, resolvedCharacter]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !resolvedCharacter) return;
 
     const engine = new CursorCritterEngine({
       canvas,
-      character,
+      character: resolvedCharacter,
       behavior,
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
@@ -87,13 +99,14 @@ export function CursorCharacter({
       engine.destroy();
       engineRef.current = null;
     };
-    // Re-create engine only when canvas mount or initialPosition/containerRef changes.
+    // Re-create engine only when containerRef or resolvedCharacter transitions between defined/undefined.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [containerRef]);
+  }, [containerRef, Boolean(resolvedCharacter)]);
 
   useEffect(() => {
+    if (!resolvedCharacter) return;
     engineRef.current?.updateOptions({
-      character,
+      character: resolvedCharacter,
       behavior,
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
@@ -104,7 +117,7 @@ export function CursorCharacter({
       boundsElement: containerRef?.current ?? null,
     });
   }, [
-    character,
+    resolvedCharacter,
     behavior,
     speed,
     scale,

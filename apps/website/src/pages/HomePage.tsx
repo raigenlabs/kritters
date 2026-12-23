@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { CursorCharacter, sampleCritter } from "cursor-critters";
+import { CursorCharacter, oneko } from "cursor-critters";
 
 export type PageRoute = "home" | "gallery" | "playground" | "docs";
 
@@ -70,15 +70,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div ref={stageRef} className="pixel-card hero-stage">
             <div className="stage-hint">LIVE DEMO STAGE — Move your cursor here</div>
             <CursorCharacter
-              character={sampleCritter}
+              character={oneko}
               behavior="follow"
-              scale={4}
-              speed={1.4}
+              scale={2}
+              speed={1.3}
               containerRef={stageRef}
               initialPosition={{ x: 180, y: 145 }}
             />
             <div className="stage-hint">
-              Active: <strong>{sampleCritter.name}</strong> (CC0 template)
+              Active: <strong>{oneko.name}</strong> (32×32 classic pixel cat)
             </div>
           </div>
         </div>

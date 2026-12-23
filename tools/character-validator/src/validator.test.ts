@@ -4,11 +4,17 @@ import { describe, expect, it } from "vitest";
 import { validateCharacterDirectory } from "./validator";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const templateDir = path.resolve(__dirname, "..", "..", "..", "assets", "characters", "_template");
+const assetsDir = path.resolve(__dirname, "..", "..", "..", "assets", "characters");
 
 describe("validateCharacterDirectory", () => {
   it("validates the _template character directory and PNG bounds", () => {
-    const result = validateCharacterDirectory(templateDir);
+    const result = validateCharacterDirectory(path.join(assetsDir, "_template"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+
+  it("validates the oneko character directory and GIF bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "oneko"));
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });

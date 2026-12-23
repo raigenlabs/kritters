@@ -13,17 +13,17 @@ export function DocsPage() {
 pnpm add cursor-critters`}</pre>
 
       <h3>Basic Usage</h3>
-      <pre className="code-block">{`import { CursorCharacter, sampleCritter } from "cursor-critters";
+      <pre className="code-block">{`import { CursorCharacter } from "cursor-critters";
 
 export function App() {
   return (
     <>
       <h1>My website</h1>
       <CursorCharacter
-        character={sampleCritter}
+        character="oneko"
         behavior="follow"
-        speed={1.5}
-        scale={3}
+        speed={1.3}
+        scale={1.5}
       />
     </>
   );
@@ -42,9 +42,9 @@ export function App() {
         <tbody>
           <tr>
             <td><code>character</code></td>
-            <td><code>CharacterConfig</code></td>
+            <td><code>CharacterConfig | string</code></td>
             <td>Required</td>
-            <td>Character configuration describing sprite sheet, frame size, and animations.</td>
+            <td>Registered character ID (e.g. <code>"oneko"</code>) or full <code>CharacterConfig</code> object.</td>
           </tr>
           <tr>
             <td><code>behavior</code></td>

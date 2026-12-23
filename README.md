@@ -52,19 +52,28 @@ pnpm dev
 ## React Usage
 
 ```tsx
-import { CursorCharacter, sampleCritter } from "cursor-critters";
+import { CursorCharacter } from "cursor-critters";
 
 export function App() {
   return (
     <CursorCharacter
-      character={sampleCritter}
+      character="oneko"
       behavior="follow"
-      speed={1.5}
-      scale={3}
+      speed={1.3}
+      scale={1.5}
     />
   );
 }
 ```
+
+You can also pass a `CharacterConfig` object directly (e.g. `import { CursorCharacter, oneko } from "cursor-critters"`).
+
+## Built-in Characters
+
+| ID | Name | Frame Size | License & Attribution |
+| --- | --- | --- | --- |
+| `oneko` | Oneko | `32x32` (`8x4` grid) | Public Domain (original Neko bitmaps by Kenji Gotoh, Masayuki Koba, Tatsuya Kato); MIT web port reference by `adryd325/oneko.js` |
+| `sample-critter` | Sample Critter (Template) | `16x16` (`4x3` grid) | `CC0-1.0` (CursorCritters) |
 
 ## Adding Characters
 

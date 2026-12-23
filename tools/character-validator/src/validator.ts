@@ -34,6 +34,20 @@ export function readPngDimensions(filePath: string): { width: number; height: nu
 }
 
 /**
+ * Reads width and height from a GIF87a/GIF89a file's logical screen descriptor.
+ */
+export function readGifDimensions(filePath: string): { width: number; height: number } {
+  const buf = fs.readFileSync(filePath);
+  const header = buf.subarray(0, 6).toString("ascii");
+  if (buf.length < 10 || (header !== "GIF87a" && header !== "GIF89a")) {
+    throw new Error(`"${filePath}" is not a valid GIF file.`);
+  }
+  const width = buf.readUInt16LE(6);
+  const height = buf.readUInt16LE(8);
+  return { width, height };
+}
+
+/**
  * Validates a character directory containing `character.json` and its sprite asset.
  */
 export function validateCharacterDirectory(dirPath: string): CharacterDirectoryResult {
@@ -83,9 +97,12 @@ export function validateCharacterDirectory(dirPath: string): CharacterDirectoryR
       return { directory: dirPath, valid: false, errors, warnings };
     }
 
-    if (spritePath.toLowerCase().endsWith(".png")) {
+    const lowerSprite = spritePath.toLowerCase();
+    if (lowerSprite.endsWith(".png") || lowerSprite.endsWith(".gif")) {
       try {
-        const dims = readPngDimensions(spritePath);
+        const dims = lowerSprite.endsWith(".png")
+          ? readPngDimensions(spritePath)
+          : readGifDimensions(spritePath);
         for (const [animName, anim] of Object.entries(config.animations)) {
           for (const [dirKey, entry] of Object.entries(anim.directions)) {
             if (!entry) continue;

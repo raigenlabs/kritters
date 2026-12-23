@@ -1,7 +1,8 @@
 // React public API
 export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharacter";
 
-// Character registry & built-in sample template
+// Character registry & built-in characters
+export { oneko } from "./characters/oneko";
 export { sampleCritter } from "./characters/sampleCritter";
 export {
   characterRegistry,
