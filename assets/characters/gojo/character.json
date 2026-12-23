@@ -1,0 +1,123 @@
+{
+  "id": "gojo",
+  "name": "Gojo Satoru",
+  "description": "The strongest jujutsu sorcerer from Jujutsu Kaisen, with Limitless floating, resting, and 8-direction walking animations.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 5
+  },
+  "defaultAnimation": "idle",
+  "license": "Proprietary / Fan-Art (Jujutsu Kaisen © Gege Akutami / Shueisha) — redistribution unclear",
+  "author": "User-supplied Gojo Satoru pixel sprite sheet (character © Gege Akutami / Shueisha)",
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 0 },
+          { "col": 1, "row": 0 }
+        ]
+      }
+    },
+    "alert": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 2, "row": 0 }]
+      }
+    },
+    "tired": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 1, "row": 1 }]
+      }
+    },
+    "sleep": {
+      "fps": 2.5,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 2, "row": 1 },
+          { "col": 3, "row": 1 },
+          { "col": 4, "row": 4 }
+        ]
+      }
+    },
+    "scratch": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 0 },
+          { "col": 4, "row": 0 },
+          { "col": 5, "row": 0 }
+        ]
+      }
+    },
+    "float": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 6, "row": 0 },
+          { "col": 7, "row": 0 },
+          { "col": 0, "row": 1 },
+          { "col": 6, "row": 4 }
+        ]
+      }
+    },
+    "walk": {
+      "fps": 9,
+      "loop": true,
+      "directions": {
+        "N": [
+          { "col": 6, "row": 1 },
+          { "col": 7, "row": 1 }
+        ],
+        "NE": [
+          { "col": 4, "row": 1 },
+          { "col": 5, "row": 1 }
+        ],
+        "E": [
+          { "col": 0, "row": 2 },
+          { "col": 1, "row": 2 }
+        ],
+        "SE": [
+          { "col": 6, "row": 2 },
+          { "col": 7, "row": 2 }
+        ],
+        "S": [
+          { "col": 4, "row": 2 },
+          { "col": 5, "row": 2 }
+        ],
+        "SW": [
+          { "col": 2, "row": 2 },
+          { "col": 3, "row": 2 }
+        ],
+        "W": [
+          { "col": 0, "row": 3 },
+          { "col": 1, "row": 3 }
+        ],
+        "NW": [
+          { "col": 2, "row": 3 },
+          { "col": 3, "row": 3 }
+        ]
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 1.25,
+    "defaultSpeed": 1.1,
+    "stridePixels": 12,
+    "stopDistance": 52,
+    "alertDurationMs": 500,
+    "alertThresholdMs": 200,
+    "specialIdles": ["float", "scratch", "sleep"]
+  }
+}

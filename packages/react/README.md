@@ -30,9 +30,10 @@ function App() {
 
 You can also pass an imported `CharacterConfig` object (`import { CursorCharacter, oneko } from "cursor-critters"`).
 
-## Artwork Attribution
+## Artwork Attribution & Licensing
 
-- **Oneko:** Classic Neko bitmaps are historically Public Domain (Kenji Gotoh, Masayuki Koba, Tatsuya Kato); sprite sheet and frame mapping referenced from [`adryd325/oneko.js`](https://github.com/adryd325/oneko.js) (MIT).
+- **Oneko (`oneko`):** Classic Neko bitmaps are historically Public Domain (Kenji Gotoh, Masayuki Koba, Tatsuya Kato); sprite sheet and frame mapping referenced from [`adryd325/oneko.js`](https://github.com/adryd325/oneko.js) (MIT).
+- **Gojo Satoru (`gojo`):** Copyrighted character from *Jujutsu Kaisen* (© Gege Akutami / Shueisha). The user-supplied sprite sheet has an unspecified redistribution license and is not cleared for unrestricted commercial npm redistribution without rights-holder permission.
 
 ## License
 

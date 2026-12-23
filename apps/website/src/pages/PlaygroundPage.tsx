@@ -80,7 +80,17 @@ export function App() {
               id="pg-character"
               className="control-select"
               value={activeCharacter.id}
-              onChange={(e) => onSelectCharacterId(e.target.value)}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                onSelectCharacterId(nextId);
+                const nextChar = getCharacterById(nextId);
+                if (nextChar?.settings?.defaultScale !== undefined) {
+                  setScale(nextChar.settings.defaultScale);
+                }
+                if (nextChar?.settings?.defaultSpeed !== undefined) {
+                  setSpeed(nextChar.settings.defaultSpeed);
+                }
+              }}
             >
               {characters.map((c) => (
                 <option key={c.id} value={c.id}>
