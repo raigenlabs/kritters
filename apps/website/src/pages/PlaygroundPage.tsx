@@ -21,8 +21,8 @@ export function PlaygroundPage({
   const arenaRef = useRef<HTMLDivElement | null>(null);
 
   const [behavior, setBehavior] = useState<BuiltinBehaviorName>("follow");
-  const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 2);
-  const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1.3);
+  const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 1.5);
+  const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1);
   const [idleTimeout, setIdleTimeout] = useState<number>(3500);
   const [enabled, setEnabled] = useState<boolean>(true);
   const [clicks, setClicks] = useState<number>(0);

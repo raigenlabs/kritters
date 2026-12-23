@@ -6,8 +6,8 @@ import type {
   MovementBehavior,
 } from "./types";
 
-const BASE_PIXELS_PER_SECOND = 120;
-const FOLLOW_STOP_DISTANCE = 24;
+const BASE_PIXELS_PER_SECOND = 100;
+const DEFAULT_FOLLOW_STOP_DISTANCE = 48;
 
 function moveTowardTarget(
   state: CritterRuntimeState,
@@ -15,6 +15,7 @@ function moveTowardTarget(
   targetY: number,
   ctx: BehaviorContext,
   stopDistance: number,
+  allowAlert: boolean,
 ): BehaviorStepResult {
   const dx = targetX - state.x;
   const dy = targetY - state.y;
@@ -23,7 +24,29 @@ function moveTowardTarget(
   if (distance <= stopDistance) {
     state.vx = 0;
     state.vy = 0;
-    return { dx: 0, dy: 0, isMoving: false, isRunning: false };
+    state.alertRemainingMs = 0;
+    return { dx: 0, dy: 0, distance: 0, isMoving: false, isRunning: false, isAlerting: false };
+  }
+
+  if (allowAlert && state.alertRemainingMs > 0) {
+    state.alertRemainingMs = Math.max(0, state.alertRemainingMs - ctx.deltaMs);
+    state.vx = 0;
+    state.vy = 0;
+    return { dx: 0, dy: 0, distance: 0, isMoving: false, isRunning: false, isAlerting: true };
+  }
+
+  if (
+    allowAlert &&
+    ctx.alertDurationMs > 0 &&
+    state.idleElapsedMs >= ctx.alertThresholdMs
+  ) {
+    state.alertRemainingMs = Math.max(0, ctx.alertDurationMs - ctx.deltaMs);
+    state.idleElapsedMs = 0;
+    state.specialIdleIndex = 0;
+    state.specialIdleElapsedMs = 0;
+    state.vx = 0;
+    state.vy = 0;
+    return { dx: 0, dy: 0, distance: 0, isMoving: false, isRunning: false, isAlerting: true };
   }
 
   const maxStep = BASE_PIXELS_PER_SECOND * ctx.speed * (ctx.deltaMs / 1000);
@@ -34,16 +57,19 @@ function moveTowardTarget(
 
   state.x += moveX;
   state.y += moveY;
-  state.vx = moveX / Math.max(1, ctx.deltaMs / 1000);
-  state.vy = moveY / Math.max(1, ctx.deltaMs / 1000);
+  const dtSec = Math.max(0.001, ctx.deltaMs / 1000);
+  state.vx = moveX / dtSec;
+  state.vy = moveY / dtSec;
 
   const isRunning = distance >= ctx.runThreshold;
 
   return {
     dx: moveX,
     dy: moveY,
+    distance: step,
     isMoving: true,
     isRunning,
+    isAlerting: false,
   };
 }
 
@@ -53,11 +79,13 @@ export const followBehavior: MovementBehavior = {
     if (!ctx.pointer) {
       state.vx = 0;
       state.vy = 0;
-      return { dx: 0, dy: 0, isMoving: false, isRunning: false };
+      state.alertRemainingMs = 0;
+      return { dx: 0, dy: 0, distance: 0, isMoving: false, isRunning: false, isAlerting: false };
     }
     state.targetX = ctx.pointer.x;
     state.targetY = ctx.pointer.y;
-    return moveTowardTarget(state, state.targetX, state.targetY, ctx, FOLLOW_STOP_DISTANCE);
+    const stopDist = ctx.stopDistance > 0 ? ctx.stopDistance : DEFAULT_FOLLOW_STOP_DISTANCE;
+    return moveTowardTarget(state, state.targetX, state.targetY, ctx, stopDist, true);
   },
 };
 
@@ -78,7 +106,7 @@ export const wanderBehavior: MovementBehavior = {
       state.wanderTimerMs = 2200 + Math.random() * 2800;
     }
 
-    return moveTowardTarget(state, state.targetX, state.targetY, ctx, 6);
+    return moveTowardTarget(state, state.targetX, state.targetY, ctx, 6, false);
   },
 };
 
@@ -87,7 +115,8 @@ export const staticBehavior: MovementBehavior = {
   update(state) {
     state.vx = 0;
     state.vy = 0;
-    return { dx: 0, dy: 0, isMoving: false, isRunning: false };
+    state.alertRemainingMs = 0;
+    return { dx: 0, dy: 0, distance: 0, isMoving: false, isRunning: false, isAlerting: false };
   },
 };
 

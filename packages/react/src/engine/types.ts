@@ -113,6 +113,14 @@ export interface CharacterSettings {
   readonly defaultScale?: number;
   /** Preferred base speed multiplier when not overridden by props. */
   readonly defaultSpeed?: number;
+  /** CSS pixels travelled per walking/running frame for distance-synchronized gait. */
+  readonly stridePixels?: number;
+  /** Comfortable stopping radius in CSS pixels when following a target (defaults to 48). */
+  readonly stopDistance?: number;
+  /** Optional alert pause duration in ms before chasing after being idle (e.g. 600). */
+  readonly alertDurationMs?: number;
+  /** Minimum idle duration in ms before alert triggers (defaults to 200). */
+  readonly alertThresholdMs?: number;
   /** Special idle animations to cycle through after idleTimeout (e.g. ["scratch", "sleep"]). */
   readonly specialIdles?: readonly AnimationName[];
   /** Anchor point in normalized [0..1] frame coordinates (defaults to { x: 0.5, y: 0.5 }). */
@@ -189,6 +197,9 @@ export interface CritterRuntimeState {
   elapsedInFrameMs: number;
   idleElapsedMs: number;
   specialIdleIndex: number;
+  specialIdleElapsedMs: number;
+  gaitDistancePx: number;
+  alertRemainingMs: number;
   wanderTimerMs: number;
   hasPointer: boolean;
 }
@@ -201,6 +212,9 @@ export interface BehaviorContext {
   readonly speed: number;
   readonly runThreshold: number;
   readonly idleTimeout: number;
+  readonly stopDistance: number;
+  readonly alertDurationMs: number;
+  readonly alertThresholdMs: number;
   readonly viewport: ViewportBounds;
   readonly pointer: Point2D | null;
   readonly characterSize: { readonly width: number; readonly height: number };
@@ -212,8 +226,10 @@ export interface BehaviorContext {
 export interface BehaviorStepResult {
   readonly dx: number;
   readonly dy: number;
+  readonly distance: number;
   readonly isMoving: boolean;
   readonly isRunning: boolean;
+  readonly isAlerting?: boolean;
 }
 
 export interface MovementBehavior {

@@ -73,7 +73,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               character={oneko}
               behavior="follow"
               scale={2}
-              speed={1.3}
+              speed={1}
               containerRef={stageRef}
               initialPosition={{ x: 180, y: 145 }}
             />

@@ -98,6 +98,9 @@ export class CursorCritterEngine {
       elapsedInFrameMs: 0,
       idleElapsedMs: 0,
       specialIdleIndex: 0,
+      specialIdleElapsedMs: 0,
+      gaitDistancePx: 0,
+      alertRemainingMs: 0,
       wanderTimerMs: 0,
       hasPointer: false,
     };
@@ -120,6 +123,9 @@ export class CursorCritterEngine {
       this.state.animation = next.character.defaultAnimation;
       this.state.frameIndex = 0;
       this.state.elapsedInFrameMs = 0;
+      this.state.gaitDistancePx = 0;
+      this.state.alertRemainingMs = 0;
+      this.state.specialIdleElapsedMs = 0;
       if (next.character.spriteUrl !== prevUrl) {
         this.image = null;
         void this.loadSprite(next.character.spriteUrl);
@@ -214,6 +220,11 @@ export class CursorCritterEngine {
       speed: Math.max(0, this.speed),
       runThreshold: this.runThreshold,
       idleTimeout: this.idleTimeout,
+      stopDistance: this.character.settings?.stopDistance ?? 48,
+      alertDurationMs: this.character.animations["alert"]
+        ? (this.character.settings?.alertDurationMs ?? 0)
+        : 0,
+      alertThresholdMs: this.character.settings?.alertThresholdMs ?? 200,
       viewport,
       pointer: this.pointer,
       characterSize: { width: charW, height: charH },

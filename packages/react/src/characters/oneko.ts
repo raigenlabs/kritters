@@ -147,7 +147,11 @@ export const oneko: CharacterConfig = {
   },
   settings: {
     defaultScale: 1.5,
-    defaultSpeed: 1.3,
+    defaultSpeed: 1,
+    stridePixels: 10,
+    stopDistance: 48,
+    alertDurationMs: 600,
+    alertThresholdMs: 200,
     specialIdles: ["scratch", "sleep"],
   },
 };

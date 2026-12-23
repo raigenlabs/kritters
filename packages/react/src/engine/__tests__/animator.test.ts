@@ -17,6 +17,9 @@ function createInitialState(): CritterRuntimeState {
     elapsedInFrameMs: 0,
     idleElapsedMs: 0,
     specialIdleIndex: 0,
+    specialIdleElapsedMs: 0,
+    gaitDistancePx: 0,
+    alertRemainingMs: 0,
     wanderTimerMs: 0,
     hasPointer: false,
   };
