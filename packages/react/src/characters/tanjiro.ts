@@ -75,28 +75,37 @@ export const tanjiro: CharacterConfig = {
       },
     },
     swordDraw: {
-      fps: 4,
+      fps: 6,
       loop: false,
-      directions: {
-        default: [{ col: 0, row: 1 }],
-      },
-    },
-    swordSlash: {
-      fps: 8,
-      loop: true,
       directions: {
         default: [
           { col: 0, row: 1 },
           { col: 1, row: 1 },
           { col: 2, row: 1 },
+          { col: 2, row: 1 },
+          { col: 3, row: 1 },
+          { col: 4, row: 1 },
+        ],
+      },
+    },
+    swordSlash: {
+      fps: 8,
+      loop: false,
+      directions: {
+        default: [
+          { col: 0, row: 1 },
+          { col: 1, row: 1 },
+          { col: 2, row: 1 },
+          { col: 2, row: 1 },
         ],
       },
     },
     swordSheathe: {
-      fps: 4,
-      loop: true,
+      fps: 5,
+      loop: false,
       directions: {
         default: [
+          { col: 3, row: 1 },
           { col: 3, row: 1 },
           { col: 4, row: 1 },
         ],
@@ -104,9 +113,11 @@ export const tanjiro: CharacterConfig = {
     },
     wave: {
       fps: 5,
-      loop: true,
+      loop: false,
       directions: {
         default: [
+          { col: 5, row: 1 },
+          { col: 6, row: 1 },
           { col: 5, row: 1 },
           { col: 6, row: 1 },
         ],
@@ -124,12 +135,14 @@ export const tanjiro: CharacterConfig = {
     },
     waterBreathing: {
       fps: 8,
-      loop: true,
+      loop: false,
       directions: {
         default: [
           { col: 0, row: 2 },
           { col: 1, row: 2 },
           { col: 2, row: 2 },
+          { col: 2, row: 2 },
+          { col: 3, row: 2 },
           { col: 3, row: 2 },
           { col: 4, row: 2 },
         ],
@@ -192,5 +205,11 @@ export const tanjiro: CharacterConfig = {
     alertDurationMs: 450,
     alertThresholdMs: 200,
     specialIdles: ["sit", "sleep"],
+    idleActions: [
+      { animation: "wave", weight: 4, cancelOnMove: true },
+      { animation: "swordDraw", weight: 2, cancelOnMove: true },
+      { animation: "waterBreathing", weight: 1, cancelOnMove: true },
+    ],
+    idleActionIntervalMs: { min: 6000, max: 12000 },
   },
 };

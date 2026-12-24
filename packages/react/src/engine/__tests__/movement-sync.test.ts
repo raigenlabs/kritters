@@ -22,6 +22,9 @@ function makeState(x = 100, y = 100): CritterRuntimeState {
     specialIdleElapsedMs: 0,
     gaitDistancePx: 0,
     alertRemainingMs: 0,
+    activeAction: null,
+    nextIdleActionInMs: null,
+    lastIdleAction: null,
     wanderTimerMs: 0,
     hasPointer: true,
   };

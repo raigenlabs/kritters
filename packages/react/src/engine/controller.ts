@@ -1,4 +1,4 @@
-import { stepAnimation } from "./animator";
+import { startAction, stepAnimation } from "./animator";
 import { getBehavior } from "./behaviors";
 import { CanvasRenderer } from "./renderer";
 import { defaultSpriteLoader, type SpriteLoader } from "./sprite-loader";
@@ -18,6 +18,7 @@ export interface EngineOptions {
   readonly character: CharacterConfig;
   readonly behavior?: BehaviorName;
   readonly animation?: AnimationName | undefined;
+  readonly animationKey?: number | undefined;
   readonly speed?: number;
   readonly scale?: number;
   readonly enabled?: boolean;
@@ -45,6 +46,7 @@ export class CursorCritterEngine {
   private character: CharacterConfig;
   private behaviorName: BehaviorName;
   private overrideAnimation: AnimationName | undefined;
+  private overrideAnimationKey: number | undefined;
   private speed: number;
   private scale: number;
   private enabled: boolean;
@@ -75,6 +77,7 @@ export class CursorCritterEngine {
     this.character = options.character;
     this.behaviorName = options.behavior ?? "follow";
     this.overrideAnimation = options.animation;
+    this.overrideAnimationKey = options.animationKey;
     this.speed = options.speed ?? options.character.settings?.defaultSpeed ?? 1;
     this.scale = options.scale ?? options.character.settings?.defaultScale ?? 2;
     this.enabled = options.enabled ?? true;
@@ -105,6 +108,9 @@ export class CursorCritterEngine {
       specialIdleElapsedMs: 0,
       gaitDistancePx: 0,
       alertRemainingMs: 0,
+      activeAction: null,
+      nextIdleActionInMs: null,
+      lastIdleAction: null,
       wanderTimerMs: 0,
       hasPointer: false,
     };
@@ -130,6 +136,9 @@ export class CursorCritterEngine {
       this.state.gaitDistancePx = 0;
       this.state.alertRemainingMs = 0;
       this.state.specialIdleElapsedMs = 0;
+      this.state.activeAction = null;
+      this.state.nextIdleActionInMs = null;
+      this.state.lastIdleAction = null;
       if (next.character.spriteUrl !== prevUrl) {
         this.image = null;
         void this.loadSprite(next.character.spriteUrl);
@@ -137,7 +146,18 @@ export class CursorCritterEngine {
     }
 
     if (next.behavior !== undefined) this.behaviorName = next.behavior;
-    if ("animation" in next) this.overrideAnimation = next.animation;
+    if ("animation" in next) {
+      if (next.animation !== this.overrideAnimation) {
+        this.overrideAnimation = next.animation;
+        this.state.frameIndex = 0;
+        this.state.elapsedInFrameMs = 0;
+      }
+    }
+    if ("animationKey" in next && next.animationKey !== this.overrideAnimationKey) {
+      this.overrideAnimationKey = next.animationKey;
+      this.state.frameIndex = 0;
+      this.state.elapsedInFrameMs = 0;
+    }
     if (next.speed !== undefined) this.speed = next.speed;
     if (next.scale !== undefined) this.scale = next.scale;
     if (next.idleTimeout !== undefined) this.idleTimeout = next.idleTimeout;
@@ -165,6 +185,11 @@ export class CursorCritterEngine {
         this.renderer.clear();
       }
     }
+  }
+
+  playAction(animation: AnimationName, cancelOnMove = true): void {
+    if (this.destroyed) return;
+    startAction(this.state, animation, cancelOnMove);
   }
 
   start(): void {

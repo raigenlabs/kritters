@@ -14,6 +14,7 @@ export {
 } from "./characters/registry";
 
 // Engine & extensibility exports
+export { startAction, stepAnimation, type AnimatorOptions } from "./engine/animator";
 export { CursorCritterEngine, type EngineOptions } from "./engine/controller";
 export {
   followBehavior,
@@ -47,6 +48,7 @@ export {
   type DirectionalClip,
   type FrameRef,
   type GridFrameRef,
+  type IdleActionConfig,
   type IndexFrameRef,
   type MovementBehavior,
   type Point2D,

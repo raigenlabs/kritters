@@ -10,6 +10,8 @@ export interface CursorCharacterProps {
   readonly behavior?: BehaviorName;
   /** Optional explicit animation state to preview/play instead of automatic state transitions. */
   readonly animation?: AnimationName;
+  /** Incrementing key to replay a one-shot `animation` preview from frame 0. */
+  readonly animationKey?: number;
   /** Movement speed multiplier (defaults to character setting or 1). */
   readonly speed?: number;
   /** Integer or fractional pixel-art scale multiplier (defaults to character setting or 2). */
@@ -43,6 +45,7 @@ export function CursorCharacter({
   character,
   behavior = "follow",
   animation,
+  animationKey,
   speed,
   scale,
   zIndex = 9999,
@@ -85,6 +88,7 @@ export function CursorCharacter({
       character: resolvedCharacter,
       behavior,
       ...(animation !== undefined ? { animation } : {}),
+      ...(animationKey !== undefined ? { animationKey } : {}),
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
       enabled,
@@ -113,6 +117,7 @@ export function CursorCharacter({
       character: resolvedCharacter,
       behavior,
       animation,
+      animationKey,
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
       enabled,
@@ -125,6 +130,7 @@ export function CursorCharacter({
     resolvedCharacter,
     behavior,
     animation,
+    animationKey,
     speed,
     scale,
     enabled,

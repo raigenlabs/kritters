@@ -106,6 +106,17 @@ export interface SpriteSheetLayout {
 }
 
 /**
+ * Optional randomized idle action configuration.
+ */
+export interface IdleActionConfig {
+  readonly animation: AnimationName;
+  /** Relative selection weight (higher = more frequent; defaults to 1). */
+  readonly weight?: number;
+  /** Whether movement cancels this action immediately (defaults to true). */
+  readonly cancelOnMove?: boolean;
+}
+
+/**
  * Optional character-specific tuning and metadata.
  */
 export interface CharacterSettings {
@@ -123,6 +134,10 @@ export interface CharacterSettings {
   readonly alertThresholdMs?: number;
   /** Special idle animations to cycle through after idleTimeout (e.g. ["scratch", "sleep"]). */
   readonly specialIdles?: readonly AnimationName[];
+  /** Optional randomized idle actions triggered periodically while stationary. */
+  readonly idleActions?: readonly IdleActionConfig[];
+  /** Min/max interval in ms between randomized idle actions (defaults to 5000..11000). */
+  readonly idleActionIntervalMs?: { readonly min: number; readonly max: number };
   /** Anchor point in normalized [0..1] frame coordinates (defaults to { x: 0.5, y: 0.5 }). */
   readonly anchor?: { readonly x: number; readonly y: number };
 }
@@ -200,6 +215,12 @@ export interface CritterRuntimeState {
   specialIdleElapsedMs: number;
   gaitDistancePx: number;
   alertRemainingMs: number;
+  activeAction: {
+    animation: AnimationName;
+    cancelOnMove: boolean;
+  } | null;
+  nextIdleActionInMs: number | null;
+  lastIdleAction: AnimationName | null;
   wanderTimerMs: number;
   hasPointer: boolean;
 }

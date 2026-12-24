@@ -22,6 +22,7 @@ export function PlaygroundPage({
 
   const [behavior, setBehavior] = useState<BuiltinBehaviorName>("follow");
   const [previewAnimation, setPreviewAnimation] = useState<string>("");
+  const [previewKey, setPreviewKey] = useState<number>(0);
   const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 1.5);
   const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1);
   const [idleTimeout, setIdleTimeout] = useState<number>(3500);
@@ -128,19 +129,34 @@ export function App() {
             <label className="control-label" htmlFor="pg-animation">
               <span>Animation Preview</span>
             </label>
-            <select
-              id="pg-animation"
-              className="control-select"
-              value={previewAnimation}
-              onChange={(e) => setPreviewAnimation(e.target.value)}
-            >
-              <option value="">Auto (behavior-driven)</option>
-              {availableAnimations.map((anim) => (
-                <option key={anim} value={anim}>
-                  {anim}
-                </option>
-              ))}
-            </select>
+            <div style={{ display: "flex", gap: "8px" }}>
+              <select
+                id="pg-animation"
+                className="control-select"
+                value={previewAnimation}
+                onChange={(e) => {
+                  setPreviewAnimation(e.target.value);
+                  setPreviewKey((k) => k + 1);
+                }}
+              >
+                <option value="">Auto (behavior-driven)</option>
+                {availableAnimations.map((anim) => (
+                  <option key={anim} value={anim}>
+                    {anim}
+                  </option>
+                ))}
+              </select>
+              {previewAnimation && (
+                <button
+                  type="button"
+                  className="pixel-btn"
+                  style={{ padding: "6px 10px", whiteSpace: "nowrap" }}
+                  onClick={() => setPreviewKey((k) => k + 1)}
+                >
+                  Replay
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="control-group">
@@ -225,7 +241,9 @@ export function App() {
             <CursorCharacter
               character={activeCharacter}
               behavior={behavior}
-              {...(previewAnimation ? { animation: previewAnimation } : {})}
+              {...(previewAnimation
+                ? { animation: previewAnimation, animationKey: previewKey }
+                : {})}
               scale={scale}
               speed={speed}
               idleTimeout={idleTimeout}
