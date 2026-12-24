@@ -1,0 +1,259 @@
+{
+  "id": "batman",
+  "name": "Batman",
+  "description": "The Dark Knight from DC Comics, featuring hand-authored 8-direction walk and run gaits, vigilant breathing idle, alert, lookAround, capeFlourish, batarang, punch, and detectiveScan.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 10
+  },
+  "defaultAnimation": "idle",
+  "license": "Proprietary / Fan-Art (Batman © DC Comics / Warner Bros.) — artwork license and redistribution permission have not been independently established",
+  "author": "User-supplied batman-sprite.png (character © DC Comics / Warner Bros.)",
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 8 },
+          { "col": 1, "row": 8 }
+        ]
+      }
+    },
+    "alert": {
+      "fps": 5,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 2, "row": 8 }]
+      }
+    },
+    "lookAround": {
+      "fps": 2.5,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 8 },
+          { "col": 4, "row": 8 }
+        ]
+      }
+    },
+    "capeFlourish": {
+      "fps": 6,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 8 },
+          { "col": 6, "row": 8 },
+          { "col": 7, "row": 8, "durationMs": 280 }
+        ]
+      }
+    },
+    "batarang": {
+      "fps": 7,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 9 },
+          { "col": 1, "row": 9 },
+          { "col": 2, "row": 9, "durationMs": 200 }
+        ]
+      }
+    },
+    "punch": {
+      "fps": 8,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 9 },
+          { "col": 4, "row": 9 },
+          { "col": 5, "row": 9, "durationMs": 200 }
+        ]
+      }
+    },
+    "detectiveScan": {
+      "fps": 4,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 6, "row": 9 },
+          { "col": 7, "row": 9 }
+        ]
+      }
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "S": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 0 },
+            { "col": 1, "row": 0 },
+            { "col": 2, "row": 0 },
+            { "col": 3, "row": 0 }
+          ]
+        },
+        "N": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 0 },
+            { "col": 5, "row": 0 },
+            { "col": 6, "row": 0 },
+            { "col": 7, "row": 0 }
+          ]
+        },
+        "E": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 1 },
+            { "col": 1, "row": 1 },
+            { "col": 2, "row": 1 },
+            { "col": 3, "row": 1 }
+          ]
+        },
+        "W": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 1 },
+            { "col": 5, "row": 1 },
+            { "col": 6, "row": 1 },
+            { "col": 7, "row": 1 }
+          ]
+        },
+        "SE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 2 },
+            { "col": 1, "row": 2 },
+            { "col": 2, "row": 2 },
+            { "col": 3, "row": 2 }
+          ]
+        },
+        "SW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 2 },
+            { "col": 5, "row": 2 },
+            { "col": 6, "row": 2 },
+            { "col": 7, "row": 2 }
+          ]
+        },
+        "NE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 3 },
+            { "col": 1, "row": 3 },
+            { "col": 2, "row": 3 },
+            { "col": 3, "row": 3 }
+          ]
+        },
+        "NW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 3 },
+            { "col": 5, "row": 3 },
+            { "col": 6, "row": 3 },
+            { "col": 7, "row": 3 }
+          ]
+        }
+      }
+    },
+    "run": {
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "S": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 4 },
+            { "col": 1, "row": 4 },
+            { "col": 2, "row": 4 },
+            { "col": 3, "row": 4 }
+          ]
+        },
+        "N": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 4 },
+            { "col": 5, "row": 4 },
+            { "col": 6, "row": 4 },
+            { "col": 7, "row": 4 }
+          ]
+        },
+        "E": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 5 },
+            { "col": 1, "row": 5 },
+            { "col": 2, "row": 5 },
+            { "col": 3, "row": 5 }
+          ]
+        },
+        "W": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 5 },
+            { "col": 5, "row": 5 },
+            { "col": 6, "row": 5 },
+            { "col": 7, "row": 5 }
+          ]
+        },
+        "SE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 6 },
+            { "col": 1, "row": 6 },
+            { "col": 2, "row": 6 },
+            { "col": 3, "row": 6 }
+          ]
+        },
+        "SW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 6 },
+            { "col": 5, "row": 6 },
+            { "col": 6, "row": 6 },
+            { "col": 7, "row": 6 }
+          ]
+        },
+        "NE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 7 },
+            { "col": 1, "row": 7 },
+            { "col": 2, "row": 7 },
+            { "col": 3, "row": 7 }
+          ]
+        },
+        "NW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 7 },
+            { "col": 5, "row": 7 },
+            { "col": 6, "row": 7 },
+            { "col": 7, "row": 7 }
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 0.75,
+    "defaultSpeed": 0.9,
+    "stridePixels": 14,
+    "stopDistance": 54,
+    "alertDurationMs": 380,
+    "alertThresholdMs": 450,
+    "specialIdles": ["detectiveScan"],
+    "idleActions": [
+      { "animation": "lookAround", "weight": 2, "cancelOnMove": true },
+      { "animation": "capeFlourish", "weight": 2, "cancelOnMove": true },
+      { "animation": "detectiveScan", "weight": 1, "cancelOnMove": true, "durationMs": 3200 }
+    ],
+    "idleActionIntervalMs": { "min": 3600, "max": 6400 }
+  }
+}

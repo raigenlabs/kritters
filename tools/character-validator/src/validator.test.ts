@@ -42,4 +42,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it("validates the batman character directory and PNG bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "batman"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });
