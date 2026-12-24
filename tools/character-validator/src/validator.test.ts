@@ -30,4 +30,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it("validates the guts character directory and PNG bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "guts"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });

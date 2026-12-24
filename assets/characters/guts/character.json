@@ -1,0 +1,234 @@
+{
+  "id": "guts",
+  "name": "Guts — Black Swordsman",
+  "description": "The Black Swordsman from Berserk, featuring eight-direction movement, heavy Dragonslayer combat, battle stances, resting, sleeping, and viewport-edge reactions.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 6
+  },
+  "defaultAnimation": "idle",
+  "license": "Proprietary / Fan-Art (Berserk © Kentaro Miura / Hakusensha) — artwork license and redistribution permission have not been independently established",
+  "author": "User-supplied Guts sprite sheet (character © Kentaro Miura / Hakusensha)",
+  "animations": {
+    "idle": {
+      "fps": 3,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 0 },
+          { "col": 1, "row": 0 },
+          { "col": 2, "row": 0 },
+          { "col": 3, "row": 0 },
+          { "col": 4, "row": 0 },
+          { "col": 5, "row": 0 },
+          { "col": 4, "row": 0 },
+          { "col": 3, "row": 0 },
+          { "col": 2, "row": 0 },
+          { "col": 1, "row": 0 }
+        ]
+      }
+    },
+    "alert": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 6, "row": 0 }]
+      }
+    },
+    "ready": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 7, "row": 0 }]
+      }
+    },
+    "stepStart": {
+      "fps": 6,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 4, "row": 1 },
+          { "col": 5, "row": 1 }
+        ]
+      }
+    },
+    "stepStop": {
+      "fps": 6,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 6, "row": 1 },
+          { "col": 7, "row": 1 }
+        ]
+      }
+    },
+    "battleStance": {
+      "fps": 4,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 2 },
+          { "col": 1, "row": 2 },
+          { "col": 2, "row": 2 },
+          { "col": 1, "row": 2 }
+        ]
+      }
+    },
+    "cleave": {
+      "fps": 6,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 2, "row": 2 },
+          { "col": 3, "row": 2 },
+          { "col": 3, "row": 2 },
+          { "col": 4, "row": 2 },
+          { "col": 5, "row": 2 },
+          { "col": 6, "row": 2 },
+          { "col": 6, "row": 2 },
+          { "col": 7, "row": 2 }
+        ]
+      }
+    },
+    "tired": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 0, "row": 3 }]
+      }
+    },
+    "vigilRest": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 1, "row": 3 }]
+      }
+    },
+    "sleeping": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 2, "row": 3 },
+          { "col": 3, "row": 3 },
+          { "col": 4, "row": 3 }
+        ]
+      }
+    },
+    "wallBrace": {
+      "fps": 3,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 3 },
+          { "col": 6, "row": 3 }
+        ]
+      }
+    },
+    "edgeStare": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 7, "row": 3 }]
+      }
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "N": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 4 },
+            { "col": 1, "row": 4 },
+            { "col": 2, "row": 4 },
+            { "col": 3, "row": 4 }
+          ]
+        },
+        "NE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 5 },
+            { "col": 1, "row": 5 },
+            { "col": 2, "row": 5 },
+            { "col": 3, "row": 5 }
+          ]
+        },
+        "E": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 1 },
+            { "col": 1, "row": 1 },
+            { "col": 2, "row": 1 },
+            { "col": 3, "row": 1 }
+          ]
+        },
+        "SE": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 5 },
+            { "col": 5, "row": 5 },
+            { "col": 6, "row": 5 },
+            { "col": 7, "row": 5 }
+          ]
+        },
+        "S": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 4 },
+            { "col": 5, "row": 4 },
+            { "col": 6, "row": 4 },
+            { "col": 7, "row": 4 }
+          ]
+        },
+        "SW": {
+          "flipX": true,
+          "frames": [
+            { "col": 4, "row": 5 },
+            { "col": 5, "row": 5 },
+            { "col": 6, "row": 5 },
+            { "col": 7, "row": 5 }
+          ]
+        },
+        "W": {
+          "flipX": true,
+          "frames": [
+            { "col": 0, "row": 1 },
+            { "col": 1, "row": 1 },
+            { "col": 2, "row": 1 },
+            { "col": 3, "row": 1 }
+          ]
+        },
+        "NW": {
+          "flipX": true,
+          "frames": [
+            { "col": 0, "row": 5 },
+            { "col": 1, "row": 5 },
+            { "col": 2, "row": 5 },
+            { "col": 3, "row": 5 }
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 0.65,
+    "defaultSpeed": 0.9,
+    "stridePixels": 16,
+    "stopDistance": 56,
+    "alertDurationMs": 500,
+    "alertThresholdMs": 250,
+    "specialIdles": ["tired", "vigilRest", "sleeping"],
+    "idleActions": [
+      { "animation": "battleStance", "weight": 3, "cancelOnMove": true },
+      { "animation": "cleave", "weight": 2, "cancelOnMove": true },
+      { "animation": "wallBrace", "weight": 1, "cancelOnMove": true },
+      { "animation": "edgeStare", "weight": 1, "cancelOnMove": true }
+    ],
+    "idleActionIntervalMs": { "min": 7000, "max": 14000 }
+  }
+}

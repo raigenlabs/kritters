@@ -3,6 +3,7 @@ export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharac
 
 // Character registry & built-in characters
 export { gojo } from "./characters/gojo";
+export { guts } from "./characters/guts";
 export { oneko } from "./characters/oneko";
 export { sampleCritter } from "./characters/sampleCritter";
 export { tanjiro } from "./characters/tanjiro";

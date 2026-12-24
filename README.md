@@ -75,6 +75,7 @@ You can also pass a `CharacterConfig` object directly (e.g. `import { CursorChar
 | `oneko` | Oneko | `32x32` (`8x4` grid) | Public Domain (original Neko bitmaps by Kenji Gotoh, Masayuki Koba, Tatsuya Kato); MIT web port reference by `adryd325/oneko.js` |
 | `gojo` | Gojo Satoru | `48x48` (`8x5` grid) | Proprietary / Fan-Art (*Jujutsu Kaisen* © Gege Akutami / Shueisha) — redistribution license unspecified; see [assets/characters/gojo/README.md](assets/characters/gojo/README.md) |
 | `tanjiro` | Tanjiro Kamado | `128x128` (`8x5` grid) | Proprietary / Fan-Art (*Demon Slayer: Kimetsu no Yaiba* © Koyoharu Gotouge / Shueisha) — redistribution license unspecified; see [assets/characters/tanjiro/README.md](assets/characters/tanjiro/README.md) |
+| `guts` | Guts — Black Swordsman | `128x128` (`8x6` grid) | Proprietary / Fan-Art (*Berserk* © Kentaro Miura / Hakusensha) — artwork license and redistribution permission have not been independently established; see [assets/characters/guts/README.md](assets/characters/guts/README.md) |
 | `sample-critter` | Sample Critter (Template) | `16x16` (`4x3` grid) | `CC0-1.0` (CursorCritters) |
 
 ## Adding Characters

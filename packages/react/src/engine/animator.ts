@@ -133,6 +133,7 @@ export function stepAnimation(
             state.activeAction = {
               animation: picked,
               cancelOnMove: actionCfg?.cancelOnMove ?? true,
+              ...(actionCfg?.durationMs !== undefined ? { remainingMs: actionCfg.durationMs } : {}),
             };
             state.lastIdleAction = picked;
             playingAction = true;
@@ -175,6 +176,16 @@ export function stepAnimation(
       state.gaitDistancePx %= stridePixels;
       if (clip.loop) {
         state.frameIndex = (state.frameIndex + advanceCount) % clip.frames.length;
+        if (playingAction && state.activeAction) {
+          const remaining = (state.activeAction.remainingMs ?? 2400) - deltaMs;
+          if (remaining <= 0) {
+            const finishedName = state.activeAction.animation;
+            state.activeAction = null;
+            options.onActionComplete?.(finishedName);
+          } else {
+            state.activeAction.remainingMs = remaining;
+          }
+        }
       } else {
         state.frameIndex = Math.min(clip.frames.length - 1, state.frameIndex + advanceCount);
       }
@@ -188,6 +199,16 @@ export function stepAnimation(
 
       if (clip.loop) {
         state.frameIndex = (state.frameIndex + advanceCount) % clip.frames.length;
+        if (playingAction && state.activeAction) {
+          const remaining = (state.activeAction.remainingMs ?? 2400) - deltaMs;
+          if (remaining <= 0) {
+            const finishedName = state.activeAction.animation;
+            state.activeAction = null;
+            options.onActionComplete?.(finishedName);
+          } else {
+            state.activeAction.remainingMs = remaining;
+          }
+        }
       } else {
         const nextIndex = state.frameIndex + advanceCount;
         if (nextIndex >= clip.frames.length) {

@@ -114,6 +114,8 @@ export interface IdleActionConfig {
   readonly weight?: number;
   /** Whether movement cancels this action immediately (defaults to true). */
   readonly cancelOnMove?: boolean;
+  /** Optional max duration in ms for looping idle actions (defaults to 2400ms). */
+  readonly durationMs?: number;
 }
 
 /**
@@ -218,6 +220,7 @@ export interface CritterRuntimeState {
   activeAction: {
     animation: AnimationName;
     cancelOnMove: boolean;
+    remainingMs?: number | undefined;
   } | null;
   nextIdleActionInMs: number | null;
   lastIdleAction: AnimationName | null;
