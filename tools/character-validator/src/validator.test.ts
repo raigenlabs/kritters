@@ -36,4 +36,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it("validates the pikachu character directory and PNG bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "pikachu"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });

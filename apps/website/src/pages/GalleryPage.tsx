@@ -19,10 +19,10 @@ export function GalleryPage({ onSelectForPlayground }: GalleryPageProps) {
       </p>
 
       <div className="notice-banner">
-        <strong>Built-in & Custom Packs:</strong> <code>oneko</code>, <code>gojo</code>,{" "}
-        <code>tanjiro</code>, and <code>guts</code> are registered alongside the CC0{" "}
-        <code>sample-critter</code> template. Follow <code>docs/ADDING_CHARACTERS.md</code> to add
-        more sprite sheets.
+        <strong>Built-in & Custom Packs:</strong> <code>oneko</code>, <code>pikachu</code>,{" "}
+        <code>gojo</code>, <code>tanjiro</code>, and <code>guts</code> are registered alongside the
+        CC0 <code>sample-critter</code> template. Follow <code>docs/ADDING_CHARACTERS.md</code> to
+        add more sprite sheets.
       </div>
 
       <div className="gallery-grid">
@@ -47,7 +47,7 @@ export function GalleryPage({ onSelectForPlayground }: GalleryPageProps) {
                 >
                   <SpritePreview
                     character={char}
-                    scale={char.frameWidth >= 96 ? 1 : char.frameWidth >= 48 ? 2.5 : 4}
+                    scale={char.frameWidth >= 96 ? 1 : char.frameWidth >= 48 ? 2 : 4}
                   />
                 </div>
                 <span className="tag">{char.frameWidth}x{char.frameHeight}px</span>
