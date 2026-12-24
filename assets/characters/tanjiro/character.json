@@ -1,0 +1,185 @@
+{
+  "id": "tanjiro",
+  "name": "Tanjiro Kamado",
+  "description": "Demon Slayer Corps swordsman from Kimetsu no Yaiba, featuring 8-direction walking, sitting, sleeping, swordsmanship, and Water Breathing animations.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 5
+  },
+  "defaultAnimation": "idle",
+  "license": "Proprietary / Fan-Art (Demon Slayer: Kimetsu no Yaiba © Koyoharu Gotouge / Shueisha) — redistribution unclear",
+  "author": "User-supplied Tanjiro Kamado sprite sheet (character © Koyoharu Gotouge / Shueisha)",
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 2, "row": 0 },
+          { "col": 1, "row": 0 }
+        ]
+      }
+    },
+    "happy": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 0, "row": 0 }]
+      }
+    },
+    "blink": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 1, "row": 0 }]
+      }
+    },
+    "alert": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 3, "row": 0 }]
+      }
+    },
+    "tired": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 4, "row": 0 }]
+      }
+    },
+    "sleep": {
+      "fps": 2.5,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 0 },
+          { "col": 6, "row": 0 },
+          { "col": 7, "row": 0 }
+        ]
+      }
+    },
+    "swordDraw": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 0, "row": 1 }]
+      }
+    },
+    "swordSlash": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 1 },
+          { "col": 1, "row": 1 },
+          { "col": 2, "row": 1 }
+        ]
+      }
+    },
+    "swordSheathe": {
+      "fps": 4,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 1 },
+          { "col": 4, "row": 1 }
+        ]
+      }
+    },
+    "wave": {
+      "fps": 5,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 1 },
+          { "col": 6, "row": 1 }
+        ]
+      }
+    },
+    "sit": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 7, "row": 1 },
+          { "col": 7, "row": 2 }
+        ]
+      }
+    },
+    "waterBreathing": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 2 },
+          { "col": 1, "row": 2 },
+          { "col": 2, "row": 2 },
+          { "col": 3, "row": 2 },
+          { "col": 4, "row": 2 }
+        ]
+      }
+    },
+    "scratch": {
+      "fps": 4,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 2 },
+          { "col": 6, "row": 2 }
+        ]
+      }
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "N": [
+          { "col": 0, "row": 3 },
+          { "col": 1, "row": 3 }
+        ],
+        "NE": [
+          { "col": 2, "row": 3 },
+          { "col": 3, "row": 3 }
+        ],
+        "E": [
+          { "col": 4, "row": 3 },
+          { "col": 5, "row": 3 }
+        ],
+        "SE": [
+          { "col": 6, "row": 3 },
+          { "col": 7, "row": 3 }
+        ],
+        "S": [
+          { "col": 0, "row": 4 },
+          { "col": 1, "row": 4 }
+        ],
+        "SW": [
+          { "col": 2, "row": 4 },
+          { "col": 3, "row": 4 }
+        ],
+        "W": [
+          { "col": 4, "row": 4 },
+          { "col": 5, "row": 4 }
+        ],
+        "NW": [
+          { "col": 6, "row": 4 },
+          { "col": 7, "row": 4 }
+        ]
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 0.6,
+    "defaultSpeed": 1.15,
+    "stridePixels": 14,
+    "stopDistance": 56,
+    "alertDurationMs": 450,
+    "alertThresholdMs": 200,
+    "specialIdles": ["sit", "sleep"]
+  }
+}

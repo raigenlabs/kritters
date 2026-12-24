@@ -21,6 +21,7 @@ export function PlaygroundPage({
   const arenaRef = useRef<HTMLDivElement | null>(null);
 
   const [behavior, setBehavior] = useState<BuiltinBehaviorName>("follow");
+  const [previewAnimation, setPreviewAnimation] = useState<string>("");
   const [scale, setScale] = useState<number>(activeCharacter.settings?.defaultScale ?? 1.5);
   const [speed, setSpeed] = useState<number>(activeCharacter.settings?.defaultSpeed ?? 1);
   const [idleTimeout, setIdleTimeout] = useState<number>(3500);
@@ -28,14 +29,20 @@ export function PlaygroundPage({
   const [clicks, setClicks] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
 
+  const availableAnimations = useMemo(
+    () => Object.keys(activeCharacter.animations),
+    [activeCharacter],
+  );
+
   const codeSnippet = useMemo(() => {
+    const animLine = previewAnimation ? `\n      animation="${previewAnimation}"` : "";
     return `import { CursorCharacter } from "cursor-critters";
 
 export function App() {
   return (
     <CursorCharacter
       character="${activeCharacter.id}"
-      behavior="${behavior}"
+      behavior="${behavior}"${animLine}
       speed={${speed}}
       scale={${scale}}
       idleTimeout={${idleTimeout}}
@@ -43,7 +50,7 @@ export function App() {
     />
   );
 }`;
-  }, [activeCharacter.id, behavior, speed, scale, idleTimeout, enabled]);
+  }, [activeCharacter.id, behavior, previewAnimation, speed, scale, idleTimeout, enabled]);
 
   const copyCode = async () => {
     try {
@@ -83,6 +90,7 @@ export function App() {
               onChange={(e) => {
                 const nextId = e.target.value;
                 onSelectCharacterId(nextId);
+                setPreviewAnimation("");
                 const nextChar = getCharacterById(nextId);
                 if (nextChar?.settings?.defaultScale !== undefined) {
                   setScale(nextChar.settings.defaultScale);
@@ -117,6 +125,25 @@ export function App() {
           </div>
 
           <div className="control-group">
+            <label className="control-label" htmlFor="pg-animation">
+              <span>Animation Preview</span>
+            </label>
+            <select
+              id="pg-animation"
+              className="control-select"
+              value={previewAnimation}
+              onChange={(e) => setPreviewAnimation(e.target.value)}
+            >
+              <option value="">Auto (behavior-driven)</option>
+              {availableAnimations.map((anim) => (
+                <option key={anim} value={anim}>
+                  {anim}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="control-group">
             <label className="control-label" htmlFor="pg-scale">
               <span>Scale</span>
               <span>{scale}x</span>
@@ -125,9 +152,9 @@ export function App() {
               id="pg-scale"
               className="control-input"
               type="range"
-              min={1}
+              min={0.5}
               max={6}
-              step={0.5}
+              step={0.1}
               value={scale}
               onChange={(e) => setScale(Number(e.target.value))}
             />
@@ -198,6 +225,7 @@ export function App() {
             <CursorCharacter
               character={activeCharacter}
               behavior={behavior}
+              {...(previewAnimation ? { animation: previewAnimation } : {})}
               scale={scale}
               speed={speed}
               idleTimeout={idleTimeout}

@@ -24,4 +24,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it("validates the tanjiro character directory and PNG bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "tanjiro"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });

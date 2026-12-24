@@ -5,6 +5,8 @@ All notable changes to **CursorCritters** will be documented in this file.
 ## [0.1.0] - 2026-12-23
 
 ### Added
+- **Tanjiro Kamado (`tanjiro`)** built-in character (`1024x640`, `8x5` grid of `128x128` frames, 8-direction walk, idle, happy, blink, alert, tired, sleep, sit, wave, scratch, swordDraw, swordSlash, swordSheathe, and Water Breathing).
+- Generic `animation` preview prop on `CursorCharacter` and Playground animation preview selector.
 - **Gojo Satoru (`gojo`)** built-in character (`384x240`, `8x5` grid of `48x48` frames, 8-direction walk, idle, alert, tired, sleep, scratch, and Limitless `float`).
 - Distance-synchronized walking gait (`stridePixels`), configurable `stopDistance`, and `alert` wake-up phase in the core engine.
 - **Oneko (`oneko`)** as the first built-in character (`256x128`, `8x4` grid of `32x32` frames, 8-direction walk, idle, sleep, scratch, alert, tired).

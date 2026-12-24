@@ -5,6 +5,7 @@ export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharac
 export { gojo } from "./characters/gojo";
 export { oneko } from "./characters/oneko";
 export { sampleCritter } from "./characters/sampleCritter";
+export { tanjiro } from "./characters/tanjiro";
 export {
   characterRegistry,
   getCharacterById,

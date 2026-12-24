@@ -3,6 +3,7 @@ import { getBehavior } from "./behaviors";
 import { CanvasRenderer } from "./renderer";
 import { defaultSpriteLoader, type SpriteLoader } from "./sprite-loader";
 import type {
+  AnimationName,
   BehaviorName,
   CharacterConfig,
   CritterRuntimeState,
@@ -16,6 +17,7 @@ export interface EngineOptions {
   readonly canvas: HTMLCanvasElement;
   readonly character: CharacterConfig;
   readonly behavior?: BehaviorName;
+  readonly animation?: AnimationName | undefined;
   readonly speed?: number;
   readonly scale?: number;
   readonly enabled?: boolean;
@@ -42,6 +44,7 @@ export class CursorCritterEngine {
 
   private character: CharacterConfig;
   private behaviorName: BehaviorName;
+  private overrideAnimation: AnimationName | undefined;
   private speed: number;
   private scale: number;
   private enabled: boolean;
@@ -71,6 +74,7 @@ export class CursorCritterEngine {
 
     this.character = options.character;
     this.behaviorName = options.behavior ?? "follow";
+    this.overrideAnimation = options.animation;
     this.speed = options.speed ?? options.character.settings?.defaultSpeed ?? 1;
     this.scale = options.scale ?? options.character.settings?.defaultScale ?? 2;
     this.enabled = options.enabled ?? true;
@@ -133,6 +137,7 @@ export class CursorCritterEngine {
     }
 
     if (next.behavior !== undefined) this.behaviorName = next.behavior;
+    if ("animation" in next) this.overrideAnimation = next.animation;
     if (next.speed !== undefined) this.speed = next.speed;
     if (next.scale !== undefined) this.scale = next.scale;
     if (next.idleTimeout !== undefined) this.idleTimeout = next.idleTimeout;
@@ -239,7 +244,12 @@ export class CursorCritterEngine {
       this.character,
       stepResult,
       reducedMotionActive ? 0 : deltaMs,
-      { idleTimeoutMs: this.idleTimeout },
+      {
+        idleTimeoutMs: this.idleTimeout,
+        ...(this.overrideAnimation !== undefined
+          ? { overrideAnimation: this.overrideAnimation }
+          : {}),
+      },
       this.image?.naturalWidth,
     );
 

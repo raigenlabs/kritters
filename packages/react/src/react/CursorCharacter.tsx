@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, type CSSProperties, type RefObject } from "react";
 import { getCharacterById } from "../characters/registry";
 import { CursorCritterEngine } from "../engine/controller";
-import type { BehaviorName, CharacterConfig, Point2D } from "../engine/types";
+import type { AnimationName, BehaviorName, CharacterConfig, Point2D } from "../engine/types";
 
 export interface CursorCharacterProps {
   /** Character configuration object or registered character ID (e.g. "oneko"). */
   readonly character: CharacterConfig | string;
   /** Movement behavior mode (defaults to "follow"). */
   readonly behavior?: BehaviorName;
+  /** Optional explicit animation state to preview/play instead of automatic state transitions. */
+  readonly animation?: AnimationName;
   /** Movement speed multiplier (defaults to character setting or 1). */
   readonly speed?: number;
   /** Integer or fractional pixel-art scale multiplier (defaults to character setting or 2). */
@@ -40,6 +42,7 @@ export interface CursorCharacterProps {
 export function CursorCharacter({
   character,
   behavior = "follow",
+  animation,
   speed,
   scale,
   zIndex = 9999,
@@ -81,6 +84,7 @@ export function CursorCharacter({
       canvas,
       character: resolvedCharacter,
       behavior,
+      ...(animation !== undefined ? { animation } : {}),
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
       enabled,
@@ -108,6 +112,7 @@ export function CursorCharacter({
     engineRef.current?.updateOptions({
       character: resolvedCharacter,
       behavior,
+      animation,
       ...(speed !== undefined ? { speed } : {}),
       ...(scale !== undefined ? { scale } : {}),
       enabled,
@@ -119,6 +124,7 @@ export function CursorCharacter({
   }, [
     resolvedCharacter,
     behavior,
+    animation,
     speed,
     scale,
     enabled,

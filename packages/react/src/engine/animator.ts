@@ -10,6 +10,7 @@ import type {
 
 export interface AnimatorOptions {
   readonly idleTimeoutMs: number;
+  readonly overrideAnimation?: AnimationName;
 }
 
 const SPECIAL_IDLE_STEP_MS = 1500;
@@ -28,7 +29,13 @@ export function stepAnimation(
 ): SpriteRect | null {
   let desiredAnimation: AnimationName;
 
-  if (step.isAlerting) {
+  if (options.overrideAnimation) {
+    const newDir = step.isMoving ? detectDirection(step.dx, step.dy) : null;
+    if (newDir) {
+      state.direction = newDir;
+    }
+    desiredAnimation = options.overrideAnimation;
+  } else if (step.isAlerting) {
     state.idleElapsedMs = 0;
     state.specialIdleIndex = 0;
     state.specialIdleElapsedMs = 0;

@@ -53,6 +53,12 @@ export function App() {
             <td>Movement behavior mode.</td>
           </tr>
           <tr>
+            <td><code>animation</code></td>
+            <td><code>AnimationName</code></td>
+            <td><code>undefined</code></td>
+            <td>Optional explicit animation state to preview instead of automatic transitions.</td>
+          </tr>
+          <tr>
             <td><code>speed</code></td>
             <td><code>number</code></td>
             <td><code>1</code></td>
