@@ -5,6 +5,7 @@ export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharac
 export { batman } from "./characters/batman";
 export { gojo } from "./characters/gojo";
 export { guts } from "./characters/guts";
+export { luffy } from "./characters/luffy";
 export { oneko } from "./characters/oneko";
 export { pikachu } from "./characters/pikachu";
 export { sampleCritter } from "./characters/sampleCritter";

@@ -48,4 +48,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it("validates the luffy character directory and PNG bounds", () => {
+    const result = validateCharacterDirectory(path.join(assetsDir, "luffy"));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });

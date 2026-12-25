@@ -1,0 +1,306 @@
+{
+  "id": "luffy",
+  "name": "Monkey D. Luffy",
+  "description": "Captain of the Straw Hat Pirates from One Piece, featuring 8-direction walk and run gaits, straw-hat idle animations, Gum-Gum Pistol, Gum-Gum Bazooka, Gum-Gum Gatling, and sleeping.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 11
+  },
+  "defaultAnimation": "idle",
+  "license": "Proprietary / Fan-Art (One Piece © Eiichiro Oda / Shueisha) — artwork license and redistribution permission have not been independently established",
+  "author": "User-supplied Luffy sprite sheet (character © Eiichiro Oda / Shueisha)",
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 8 },
+          { "col": 1, "row": 8 }
+        ]
+      }
+    },
+    "alert": {
+      "fps": 5,
+      "loop": false,
+      "directions": {
+        "default": [{ "col": 2, "row": 8 }]
+      }
+    },
+    "curious": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 8 },
+          { "col": 4, "row": 8 }
+        ]
+      }
+    },
+    "laugh": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 5, "row": 8 },
+          { "col": 1, "row": 8 },
+          { "col": 5, "row": 8 }
+        ]
+      }
+    },
+    "hatAdjust": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 6, "row": 8 },
+          { "col": 7, "row": 8, "durationMs": 320 }
+        ]
+      }
+    },
+    "jump": {
+      "fps": 7,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 0, "row": 9 },
+          { "col": 1, "row": 9 },
+          { "col": 2, "row": 9 }
+        ]
+      }
+    },
+    "gumGumPistol": {
+      "fps": 8,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 3, "row": 9 },
+          { "col": 4, "row": 9 },
+          { "col": 5, "row": 9, "durationMs": 220 }
+        ]
+      }
+    },
+    "gumGumBazooka": {
+      "fps": 8,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 6, "row": 9 },
+          { "col": 7, "row": 9 },
+          { "col": 0, "row": 10, "durationMs": 240 }
+        ]
+      }
+    },
+    "gumGumGatling": {
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "default": [
+          { "col": 1, "row": 10 },
+          { "col": 2, "row": 10 },
+          { "col": 3, "row": 10 }
+        ]
+      }
+    },
+    "gumGumWhip": {
+      "fps": 7,
+      "loop": false,
+      "directions": {
+        "default": [
+          { "col": 4, "row": 10 },
+          { "col": 5, "row": 10, "durationMs": 220 }
+        ]
+      }
+    },
+    "excited": {
+      "fps": 3,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 6, "row": 10 }]
+      }
+    },
+    "sleep": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [{ "col": 7, "row": 10 }]
+      }
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "directions": {
+        "S": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 0 },
+            { "col": 1, "row": 0 },
+            { "col": 2, "row": 0 },
+            { "col": 3, "row": 0 }
+          ]
+        },
+        "N": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 0 },
+            { "col": 5, "row": 0 },
+            { "col": 6, "row": 0 },
+            { "col": 7, "row": 0 }
+          ]
+        },
+        "E": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 1 },
+            { "col": 1, "row": 1 },
+            { "col": 2, "row": 1 },
+            { "col": 3, "row": 1 }
+          ]
+        },
+        "W": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 1 },
+            { "col": 5, "row": 1 },
+            { "col": 6, "row": 1 },
+            { "col": 7, "row": 1 }
+          ]
+        },
+        "SE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 2 },
+            { "col": 1, "row": 2 },
+            { "col": 2, "row": 2 },
+            { "col": 3, "row": 2 }
+          ]
+        },
+        "SW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 2 },
+            { "col": 5, "row": 2 },
+            { "col": 6, "row": 2 },
+            { "col": 7, "row": 2 }
+          ]
+        },
+        "NE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 3 },
+            { "col": 1, "row": 3 },
+            { "col": 2, "row": 3 },
+            { "col": 3, "row": 3 }
+          ]
+        },
+        "NW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 3 },
+            { "col": 5, "row": 3 },
+            { "col": 6, "row": 3 },
+            { "col": 7, "row": 3 }
+          ]
+        }
+      }
+    },
+    "run": {
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "S": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 4 },
+            { "col": 1, "row": 4 },
+            { "col": 2, "row": 4 },
+            { "col": 3, "row": 4 }
+          ]
+        },
+        "N": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 4 },
+            { "col": 5, "row": 4 },
+            { "col": 6, "row": 4 },
+            { "col": 7, "row": 4 }
+          ]
+        },
+        "E": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 5 },
+            { "col": 1, "row": 5 },
+            { "col": 2, "row": 5 },
+            { "col": 3, "row": 5 }
+          ]
+        },
+        "W": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 5 },
+            { "col": 5, "row": 5 },
+            { "col": 6, "row": 5 },
+            { "col": 7, "row": 5 }
+          ]
+        },
+        "SE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 6 },
+            { "col": 1, "row": 6 },
+            { "col": 2, "row": 6 },
+            { "col": 3, "row": 6 }
+          ]
+        },
+        "SW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 6 },
+            { "col": 5, "row": 6 },
+            { "col": 6, "row": 6 },
+            { "col": 7, "row": 6 }
+          ]
+        },
+        "NE": {
+          "flipX": false,
+          "frames": [
+            { "col": 0, "row": 7 },
+            { "col": 1, "row": 7 },
+            { "col": 2, "row": 7 },
+            { "col": 3, "row": 7 }
+          ]
+        },
+        "NW": {
+          "flipX": false,
+          "frames": [
+            { "col": 4, "row": 7 },
+            { "col": 5, "row": 7 },
+            { "col": 6, "row": 7 },
+            { "col": 7, "row": 7 }
+          ]
+        }
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 0.75,
+    "defaultSpeed": 1,
+    "stridePixels": 14,
+    "stopDistance": 54,
+    "alertDurationMs": 400,
+    "alertThresholdMs": 300,
+    "specialIdles": ["curious", "sleep"],
+    "idleActions": [
+      { "animation": "laugh", "weight": 3, "cancelOnMove": true },
+      { "animation": "hatAdjust", "weight": 3, "cancelOnMove": true },
+      { "animation": "jump", "weight": 2, "cancelOnMove": true },
+      { "animation": "excited", "weight": 1, "cancelOnMove": true, "durationMs": 2000 }
+    ],
+    "idleActionIntervalMs": { "min": 4500, "max": 9000 }
+  }
+}

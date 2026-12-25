@@ -5,6 +5,7 @@ All notable changes to **CursorCritters** will be documented in this file.
 ## [0.1.0] - 2026-12-23
 
 ### Added
+- **Monkey D. Luffy (`luffy`)** built-in character (`1024x1408`, `8x11` grid of `128x128` frames, 8-direction `walk` and `run`, `idle`, `alert`, `curious`, `laugh`, `hatAdjust`, `jump`, `gumGumPistol`, `gumGumBazooka`, `gumGumGatling`, `gumGumWhip`, `excited`, and `sleep`).
 - **Batman (`batman`)** built-in character (`1024x1280`, `8x10` grid of `128x128` frames, hand-authored 8-direction `walk` and `run` gaits without mirroring, `idle`, `alert`, `lookAround`, `capeFlourish`, `batarang`, `punch`, and `detectiveScan`).
 - **Pikachu (`pikachu`)** built-in character (`512x384`, `8x6` grid of `64x64` frames, 1:1 Oneko slot parity on rows 0–3 plus `sitBlink`, `earTwitch`, `happyWave`, and `cheekSpark` on rows 4–5).
 - **Guts — Black Swordsman (`guts`)** built-in character (`1024x768`, `8x6` grid of `128x128` frames, 8-direction walking with horizontal mirroring on `W`/`NW`/`SW`, ping-pong breathing `idle`, `alert`, `ready`, `stepStart`, `stepStop`, `battleStance`, heavy Dragonslayer `cleave`, `tired`, `vigilRest`, `sleeping`, `wallBrace`, and `edgeStare`).

@@ -3,6 +3,7 @@ import { assertValidCharacterConfig } from "../engine/validation";
 import { batman } from "./batman";
 import { gojo } from "./gojo";
 import { guts } from "./guts";
+import { luffy } from "./luffy";
 import { oneko } from "./oneko";
 import { pikachu } from "./pikachu";
 import { sampleCritter } from "./sampleCritter";
@@ -12,6 +13,7 @@ const registry = new Map<string, CharacterConfig>([
   [oneko.id, oneko],
   [pikachu.id, pikachu],
   [batman.id, batman],
+  [luffy.id, luffy],
   [gojo.id, gojo],
   [tanjiro.id, tanjiro],
   [guts.id, guts],
