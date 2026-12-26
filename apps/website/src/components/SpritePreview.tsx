@@ -3,21 +3,34 @@ import {
   defaultSpriteLoader,
   extractFrameRect,
   resolveAnimationClip,
+  type AnimationName,
   type CharacterConfig,
+  type Direction,
 } from "cursor-critters";
 
 interface SpritePreviewProps {
   readonly character: CharacterConfig;
   readonly scale?: number;
+  readonly animation?: AnimationName;
+  readonly direction?: Direction;
+  readonly frameIndex?: number;
+  readonly className?: string;
 }
 
 /**
- * Renders a crisp static pixel-art preview of a character's default animation frame.
+ * Renders a crisp nearest-neighbor pixel-art frame from any registered character.
  */
-export function SpritePreview({ character, scale = 4 }: SpritePreviewProps) {
+export function SpritePreview({
+  character,
+  scale = 2,
+  animation,
+  direction = "S",
+  frameIndex = 0,
+  className,
+}: SpritePreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const width = character.frameWidth * scale;
-  const height = character.frameHeight * scale;
+  const width = Math.round(character.frameWidth * scale);
+  const height = Math.round(character.frameHeight * scale);
 
   useEffect(() => {
     let cancelled = false;
@@ -26,38 +39,50 @@ export function SpritePreview({ character, scale = 4 }: SpritePreviewProps) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const targetAnim = animation ?? character.defaultAnimation;
+
     void defaultSpriteLoader
       .load(character.spriteUrl)
       .then((img) => {
         if (cancelled) return;
-        const clip = resolveAnimationClip(character, character.defaultAnimation, "S");
-        const firstFrame = clip?.frames[0] ?? 0;
+        const clip = resolveAnimationClip(character, targetAnim, direction);
+        const frames = clip?.frames ?? [0];
+        const frame = frames[frameIndex % frames.length] ?? 0;
         const rect = extractFrameRect(
           character,
-          firstFrame,
+          frame,
           clip?.flipX ?? false,
           img.naturalWidth,
         );
         ctx.clearRect(0, 0, width, height);
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, width, height);
+        if (rect.flipX) {
+          ctx.save();
+          ctx.translate(width, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, width, height);
+          ctx.restore();
+        } else {
+          ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, 0, 0, width, height);
+        }
       })
       .catch(() => {
-        // Ignore preview load errors in static card
+        // Ignore preview errors
       });
 
     return () => {
       cancelled = true;
     };
-  }, [character, width, height]);
+  }, [character, width, height, animation, direction, frameIndex]);
 
   return (
     <canvas
       ref={canvasRef}
       width={width}
       height={height}
+      className={className}
       style={{ imageRendering: "pixelated", display: "block" }}
-      aria-label={`${character.name} preview`}
+      aria-label={`${character.name} ${animation ?? character.defaultAnimation} preview`}
     />
   );
 }
