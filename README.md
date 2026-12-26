@@ -73,6 +73,9 @@ You can also pass a `CharacterConfig` object directly (e.g. `import { CursorChar
 | ID | Name | Frame Size | License & Attribution |
 | --- | --- | --- | --- |
 | `oneko` | Oneko | `32x32` (`8x4` grid) | Public Domain (original Neko bitmaps by Kenji Gotoh, Masayuki Koba, Tatsuya Kato); MIT web port reference by `adryd325/oneko.js` |
+| `inu` | Inu | `32x32` (`8x4` grid) | Unspecified / Community Oneko Variant — redistribution permission unverified; see [assets/characters/inu/README.md](assets/characters/inu/README.md) |
+| `calico` | Calico | `32x32` (`8x4` grid) | Unspecified / Community Oneko Variant — redistribution permission unverified; see [assets/characters/calico/README.md](assets/characters/calico/README.md) |
+| `tora` | Tora | `32x32` (`8x4` grid) | Unspecified / Community Oneko Variant — redistribution permission unverified; see [assets/characters/tora/README.md](assets/characters/tora/README.md) |
 | `pikachu` | Pikachu | `64x64` (`8x6` grid) | Proprietary / Fan-Art (*Pokémon* © Nintendo / Creatures Inc. / GAME FREAK inc.) — artwork license and redistribution permission have not been independently established; see [assets/characters/pikachu/README.md](assets/characters/pikachu/README.md) |
 | `batman` | Batman | `128x128` (`8x10` grid) | Proprietary / Fan-Art (*DC Comics* © DC Comics / Warner Bros.) — artwork license and redistribution permission have not been independently established; see [assets/characters/batman/README.md](assets/characters/batman/README.md) |
 | `luffy` | Monkey D. Luffy | `128x128` (`8x11` grid) | Proprietary / Fan-Art (*One Piece* © Eiichiro Oda / Shueisha) — artwork license and redistribution permission have not been independently established; see [assets/characters/luffy/README.md](assets/characters/luffy/README.md) |

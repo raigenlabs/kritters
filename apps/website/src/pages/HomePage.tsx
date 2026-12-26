@@ -89,16 +89,7 @@ export function HomePage({
     }
   };
 
-  const marqueePink = [
-    "oneko",
-    "pikachu",
-    "batman",
-    "luffy",
-    "tanjiro",
-    "gojo",
-    "guts",
-    "sample-critter",
-  ];
+  const marqueePink = characters.map((c) => c.id);
   const marqueeInk = [
     "zero boring",
     "8 directions",

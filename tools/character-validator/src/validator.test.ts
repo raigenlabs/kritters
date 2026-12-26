@@ -54,4 +54,10 @@ describe("validateCharacterDirectory", () => {
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
   });
+
+  it.each(["inu", "calico", "tora"])("validates the %s character directory and PNG bounds", (id) => {
+    const result = validateCharacterDirectory(path.join(assetsDir, id));
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
 });

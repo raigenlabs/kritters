@@ -33,6 +33,7 @@ You can also pass an imported `CharacterConfig` object (`import { CursorCharacte
 ## Artwork Attribution & Licensing
 
 - **Oneko (`oneko`):** Classic Neko bitmaps are historically Public Domain (Kenji Gotoh, Masayuki Koba, Tatsuya Kato); sprite sheet and frame mapping referenced from [`adryd325/oneko.js`](https://github.com/adryd325/oneko.js) (MIT).
+- **Oneko Variants (`inu`, `calico`, `tora`):** User-supplied community Oneko-style variants; redistribution permission has not been independently established.
 - **Pikachu (`pikachu`):** Copyrighted character from *Pokémon* (© Nintendo / Creatures Inc. / GAME FREAK inc.). Artwork license and redistribution permission have not been independently established.
 - **Batman (`batman`):** Copyrighted character from *DC Comics* (© DC Comics / Warner Bros.). Artwork license and redistribution permission have not been independently established.
 - **Monkey D. Luffy (`luffy`):** Copyrighted character from *One Piece* (© Eiichiro Oda / Shueisha). Artwork license and redistribution permission have not been independently established.

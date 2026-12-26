@@ -1,16 +1,22 @@
 import type { CharacterConfig } from "../engine/types";
 import { assertValidCharacterConfig } from "../engine/validation";
 import { batman } from "./batman";
+import { calico } from "./calico";
 import { gojo } from "./gojo";
 import { guts } from "./guts";
+import { inu } from "./inu";
 import { luffy } from "./luffy";
 import { oneko } from "./oneko";
 import { pikachu } from "./pikachu";
 import { sampleCritter } from "./sampleCritter";
 import { tanjiro } from "./tanjiro";
+import { tora } from "./tora";
 
 const registry = new Map<string, CharacterConfig>([
   [oneko.id, oneko],
+  [inu.id, inu],
+  [calico.id, calico],
+  [tora.id, tora],
   [pikachu.id, pikachu],
   [batman.id, batman],
   [luffy.id, luffy],

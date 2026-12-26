@@ -1,0 +1,252 @@
+{
+  "id": "inu",
+  "name": "Inu",
+  "description": "A playful floppy-eared pixel dog in classic Oneko style that chases your cursor and rests when you stop moving.",
+  "spriteUrl": "./sprite.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "layout": {
+    "type": "grid",
+    "columns": 8,
+    "rows": 4
+  },
+  "defaultAnimation": "idle",
+  "license": "Unspecified / Community Oneko Variant — redistribution permission unverified",
+  "author": "User-supplied Oneko variant sprite sheet",
+  "animations": {
+    "idle": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 3,
+            "row": 3
+          }
+        ]
+      }
+    },
+    "alert": {
+      "fps": 4,
+      "loop": false,
+      "directions": {
+        "default": [
+          {
+            "col": 7,
+            "row": 3
+          }
+        ]
+      }
+    },
+    "tired": {
+      "fps": 2,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 3,
+            "row": 2
+          }
+        ]
+      }
+    },
+    "sleep": {
+      "fps": 2.5,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 2,
+            "row": 0
+          },
+          {
+            "col": 2,
+            "row": 1
+          }
+        ]
+      }
+    },
+    "scratch": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 5,
+            "row": 0
+          },
+          {
+            "col": 6,
+            "row": 0
+          },
+          {
+            "col": 7,
+            "row": 0
+          }
+        ]
+      }
+    },
+    "scratchWallN": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 0,
+            "row": 0
+          },
+          {
+            "col": 0,
+            "row": 1
+          }
+        ]
+      }
+    },
+    "scratchWallS": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 7,
+            "row": 1
+          },
+          {
+            "col": 6,
+            "row": 2
+          }
+        ]
+      }
+    },
+    "scratchWallE": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 2,
+            "row": 2
+          },
+          {
+            "col": 2,
+            "row": 3
+          }
+        ]
+      }
+    },
+    "scratchWallW": {
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "default": [
+          {
+            "col": 4,
+            "row": 0
+          },
+          {
+            "col": 4,
+            "row": 1
+          }
+        ]
+      }
+    },
+    "walk": {
+      "fps": 10,
+      "loop": true,
+      "directions": {
+        "N": [
+          {
+            "col": 1,
+            "row": 2
+          },
+          {
+            "col": 1,
+            "row": 3
+          }
+        ],
+        "NE": [
+          {
+            "col": 0,
+            "row": 2
+          },
+          {
+            "col": 0,
+            "row": 3
+          }
+        ],
+        "E": [
+          {
+            "col": 3,
+            "row": 0
+          },
+          {
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "SE": [
+          {
+            "col": 5,
+            "row": 1
+          },
+          {
+            "col": 5,
+            "row": 2
+          }
+        ],
+        "S": [
+          {
+            "col": 6,
+            "row": 3
+          },
+          {
+            "col": 7,
+            "row": 2
+          }
+        ],
+        "SW": [
+          {
+            "col": 5,
+            "row": 3
+          },
+          {
+            "col": 6,
+            "row": 1
+          }
+        ],
+        "W": [
+          {
+            "col": 4,
+            "row": 2
+          },
+          {
+            "col": 4,
+            "row": 3
+          }
+        ],
+        "NW": [
+          {
+            "col": 1,
+            "row": 0
+          },
+          {
+            "col": 1,
+            "row": 1
+          }
+        ]
+      }
+    }
+  },
+  "settings": {
+    "defaultScale": 1.5,
+    "defaultSpeed": 1,
+    "stridePixels": 10,
+    "stopDistance": 48,
+    "alertDurationMs": 600,
+    "alertThresholdMs": 200,
+    "specialIdles": [
+      "scratch",
+      "sleep"
+    ]
+  }
+}

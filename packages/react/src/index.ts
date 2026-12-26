@@ -3,13 +3,16 @@ export { CursorCharacter, type CursorCharacterProps } from "./react/CursorCharac
 
 // Character registry & built-in characters
 export { batman } from "./characters/batman";
+export { calico } from "./characters/calico";
 export { gojo } from "./characters/gojo";
 export { guts } from "./characters/guts";
+export { inu } from "./characters/inu";
 export { luffy } from "./characters/luffy";
 export { oneko } from "./characters/oneko";
 export { pikachu } from "./characters/pikachu";
 export { sampleCritter } from "./characters/sampleCritter";
 export { tanjiro } from "./characters/tanjiro";
+export { tora } from "./characters/tora";
 export {
   characterRegistry,
   getCharacterById,
